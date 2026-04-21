@@ -1,0 +1,152 @@
+@{
+    ViewData["Title"] = "AI Analysis";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/profit.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    
+    <header class="navbar">
+        <div class="logo">ModStationers</div>
+        <nav>
+            <div class="nav-bar">
+                <ul>
+                    <li><a href="/DashBoard/Index">Home</a></li>
+                    <li><a href="/Inventory/Index">Inventory</a></li>
+                    <li><a href="/Orders/Create">Orders</a></li>
+                    <li><a href="/Sales/Index">Sales</a></li>
+                    <li><a href="/AI/Index">AI Insights</a></li>
+                    <li><a href="/users/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner"></i>
+            <span>Generating AI Insights...</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div style="margin-top: 150px;"></div>
+        <h1 class="profit-title">AI-Powered Profit Analysis</h1>
+
+        @if (!string.IsNullOrEmpty(ViewBag.Error))
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <!-- Analysis Container (only shown when analysis exists) -->
+        @if (!string.IsNullOrEmpty(ViewBag.Analysis))
+        {
+            <div class="analysis-container">
+                <div class="analysis-header">
+                    <i class="fas fa-robot"></i>
+                    <h2>Gemini AI Analysis</h2>
+                </div>
+
+                <div class="analysis-content">
+                    <div class="ai-analysis">
+                        @{
+                            var analysis = ViewBag.Analysis;
+                            foreach (var originalLine in analysis.Split('\n'))
+                            {
+                                var line = originalLine.Replace("**", "");
+                                
+                                if (line.StartsWith("#") || line.StartsWith("1.") || line.StartsWith("2.") ||
+                                    line.StartsWith("3.") || line.StartsWith("4.")) 
+                                {
+                                    <h3>@line</h3>
+                                }
+                                else
+                                {
+                                    <p>@line</p>
+                                }
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="sales-data">
+            <h2>Recent Sales Data</h2>
+            
+            <!-- Adding Generate Insights Button -->
+            <div class="action-buttons">
+                <form method="post" action="/AI/GenerateInsights" onsubmit="showLoading()">
+                    <button type="submit" class="generate-btn">
+                        <i class="fas fa-robot"></i> Generate AI Insights
+                    </button>
+                </form>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sale in ViewBag.SalesData)
+                        {
+                            <tr>
+                                <td>@sale.SaleDate.ToString("yyyy-MM-dd")</td>
+                                <td>@sale.InventoryItem.Name</td>
+                                <td>@sale.Quantity</td>
+                                <td>$@sale.Price.ToString("F2")</td>
+                                <td>$@((sale.Price * sale.Quantity).ToString("F2"))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('Profit page JavaScript initialized');
+
+        // Check if there was an error from the server
+        @if (!string.IsNullOrEmpty(ViewBag.Error))
+        {
+            <text>
+            console.log('Server returned error: "@ViewBag.Error"');
+            alert('API Error: @Html.Raw(Json.Serialize(ViewBag.Error))');
+            </text>
+        }
+
+        // Check if analysis was returned
+        @if (!string.IsNullOrEmpty(ViewBag.Analysis))
+        {
+            <text>
+            console.log('Analysis received from server');
+            // Hide the loading overlay as we have results
+            document.getElementById('loadingOverlay').classList.remove('active');
+            </text>
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+    </script>
+</body>
+</html>

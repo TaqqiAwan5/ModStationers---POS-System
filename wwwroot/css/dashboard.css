@@ -1,0 +1,137 @@
+﻿/* Import the required font */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&display=swap');
+/* Reset default margins and paddings */
+@import url('https://fonts.googleapis.com/css2?family=Send+Flowers&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poiret+One&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navigation Bar */
+.navbar {
+    position: absolute;
+    width: 100%;
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    font-family: "Poiret One", sans-serif; /* Matches sample image */
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+    .navbar ul li a {
+       
+
+        text-decoration: none;
+        color: black;
+        font-size: 18px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        transition: 0.3s;
+    }
+
+        .navbar ul li a:hover {
+            opacity: 0.7;
+            cursor: pointer;
+        }
+
+/* Hero Section */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url('/images/green.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+    .hero-content h1 {
+        font-family: "Poiret One", sans-serif;
+        font-size: 4rem; /* Bigger like the sample */
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .hero-content p {
+        font-family: "Poiret One", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 300;
+        margin-top: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-content button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 1.3rem;
+        font-weight: 600;
+        font-family: "Poiret One", sans-serif;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: black;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .hero-content button:hover {
+            background: lightgray;
+        }
+
+.nav-bar {
+    background: white;
+    border: 1px solid white;
+    border-radius: 40px 40px 40px 40px;
+    color: black;
+    padding: 15px;
+}
+
+/* Logout Button */
+.logout-btn {
+    color: #dc3545 !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    color: #bd2130 !important;
+}
+
+.logout-btn i {
+    margin-right: 5px;
+}

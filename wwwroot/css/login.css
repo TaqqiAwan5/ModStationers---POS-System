@@ -1,0 +1,146 @@
+﻿body {
+    background: url('/images/1.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    display: flex;
+    justify-content: start;
+    align-items: baseline;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+.login-box {
+    position: absolute;
+    top: 52%; /* Adjusted to move slightly down */
+    left: 43%;
+    transform: translate(-50%, -50%);
+    width: 330px; /* Slightly reduced to align better */
+    text-align: center;
+    background: transparent;
+    padding: 25px;
+    border-radius: 10px;
+    
+}
+
+h2 {
+    color: black;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+input[type="text"], input[type="password"] {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.8);
+    color: black;
+    text-align: center;
+}
+
+button {
+    width: 40%;
+    padding: 12px;
+    background: black;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+    button:hover {
+        background: gray;
+    }
+
+.not-member {
+    color: black;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+.input-group {
+    margin: 8px;
+    text-align: left;
+}
+
+    .input-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .input-group input,
+    .input-group select {
+        width: 95%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+
+
+input[type="password"] {
+    border: none;
+    text-align: center;
+}
+
+
+
+#password-div {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    width: 101%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 0;
+    height: 40px;
+}
+
+    #password-div input {
+        flex-grow: 1;
+        border: none;
+        background: transparent;
+        padding: 10px;
+        font-size: 13px;
+        outline: none;
+    }
+
+#togglePassword {
+    margin-right: 10px;
+    cursor: pointer;
+    color: #333;
+}
+
+#password-div:active {
+    border: none;
+    outline: none;
+}
+
+#password-div:focus {
+    border: none;
+    outline: none;
+}

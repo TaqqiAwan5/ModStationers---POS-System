@@ -1,0 +1,137 @@
+﻿@model ModStationers.Models.Order
+
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/orders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    
+    <header class="navbar">
+        <div class="logo">ModStationers</div>
+        <nav>
+            <div class="nav-bar">
+                <ul>
+                    <li><a href="/DashBoard/Index">Home</a></li>
+                    <li><a href="/Inventory/Index">Inventory</a></li>
+                    <li><a href="/Orders/Create">Orders</a></li>
+                    <li><a href="/Sales/Index">Sales</a></li>
+                    <li><a href="/AI/Index">AI Insights</a></li>
+                    <li><a href="/users/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div>
+        <!-- Main Content -->
+        <div class="container">
+        <div style="margin-top: 150px;"></div>
+            <h1 class="order-title1"></h1>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="" style="color:white;">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <ul style="list-style-type: none; padding-left: 0;">
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <label for="CustomerName">Customer Name</label>
+                    <input type="text" id="CustomerName" name="CustomerName" value="@Model.CustomerName" class="form-control" required />
+                    <span class="text-danger field-validation-error">@Html.ValidationMessage("CustomerName")</span>
+                </div>
+
+                <h3 class="order-title">Order Items</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Available Stock</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < ViewBag.InventoryItems.Count; i++)
+                        {
+                            var item = ViewBag.InventoryItems[i];
+                            <tr>
+                                <td>@item.Name</td>
+                                <td>@item.Quantity</td>
+                                <td>
+                                    <input type="number" name="OrderItems[@i].Quantity" value="0" min="0" max="@item.Quantity" class="form-control item-quantity" />
+                                    <input type="hidden" name="OrderItems[@i].InventoryItemId" value="@item.Id" />
+                                    <input type="hidden" name="OrderItems[@i].Price" value="@item.Price" />
+                                </td>
+                                <td>@item.Price</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <button type="submit" class="btn btn-primary">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Form validation
+            $('form').on('submit', function(e) {
+                let hasItems = false;
+                let hasCustomerName = $('#CustomerName').val().trim() !== '';
+                
+                $('input[type="number"]').each(function() {
+                    // Parse value as integer and check if it's greater than 0
+                    let val = $(this).val();
+                    if (val && parseInt(val) > 0) {
+                        hasItems = true;
+                        return false; // Break the loop
+                    }
+                });
+
+                // Check both conditions and prevent form submission if either fails
+                if (!hasItems || !hasCustomerName) {
+                    e.preventDefault(); // This stops the form from submitting
+                    
+                    if (!hasItems) {
+                        alert('Please select at least one item with quantity greater than 0.');
+                    }
+                    
+                    if (!hasCustomerName) {
+                        alert('Please enter a customer name.');
+                    }
+                    
+                    return false;
+                }
+                
+                console.log("Form validation passed, submitting order...");
+                // If validation passes, form will submit naturally
+                return true;
+            });
+        });
+    </script>
+</body>

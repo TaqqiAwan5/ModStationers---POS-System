@@ -1,0 +1,334 @@
+@model IEnumerable<ModStationers.Models.Sale>
+
+@{
+    ViewData["Title"] = "Sales Report";
+    var analytics = ViewBag.Analytics;
+    var orders = ViewBag.Orders;
+    
+    // Pre-process the data for charts to avoid lambda expressions in Razor
+    var itemNames = "";
+    var itemQuantities = "";
+    
+    if (analytics != null && analytics.TopSellingItems != null)
+    {
+        var namesList = new List<string>();
+        var quantitiesList = new List<string>();
+        
+        foreach (var item in analytics.TopSellingItems)
+        {
+            namesList.Add($"'{item.ItemName}'");
+            quantitiesList.Add(item.TotalQuantity.ToString());
+        }
+        
+        itemNames = string.Join(",", namesList);
+        itemQuantities = string.Join(",", quantitiesList);
+    }
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/sales.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Add overlay for the background -->
+    
+    
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">ModStationers</div>
+        <nav>
+            <div class="nav-bar">
+                <ul>
+                    <li><a href="/DashBoard/Index">Home</a></li>
+                    <li><a href="/Inventory/Index">Inventory</a></li>
+                    <li><a href="/Orders/Create">Orders</a></li>
+                    <li><a href="/Sales/Index">Sales</a></li>
+                    <li><a href="/AI/Index">AI Insights</a></li>
+                    <li><a href="/users/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="sales-title">Sales Report</h1>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        <!-- Analytics Dashboard -->
+        <div class="analytics-dashboard">
+            <h2>Sales Analytics</h2>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Total Sales</h3>
+                    <p>$@analytics.TotalSalesAmount.ToString("N2")</p>
+                </div>
+                <div class="analytics-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Total Orders</h3>
+                    <p>@analytics.TotalOrdersCount</p>
+                </div>
+                <div class="analytics-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Pending Orders</h3>
+                    <p>@analytics.PendingOrdersCount</p>
+                </div>
+                <div class="analytics-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Completed Orders</h3>
+                    <p>@analytics.CompletedOrdersCount</p>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <canvas id="topSellingChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="orderStatusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <form asp-action="Index" method="get" class="filters">
+            <div class="filter-group">
+                <label for="itemId">Filter by Item:</label>
+                <select name="itemId" id="itemId">
+                    <option value="">All Items</option>
+                    @foreach (var item in ViewBag.InventoryItems)
+                    {
+                        <option value="@item.Id">@item.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="startDate">Start Date:</label>
+                <input type="date" name="startDate" id="startDate" />
+            </div>
+
+            <div class="filter-group">
+                <label for="endDate">End Date:</label>
+                <input type="date" name="endDate" id="endDate" />
+            </div>
+
+            <div class="filter-group">
+                <label for="orderStatus">Order Status:</label>
+                <select name="orderStatus" id="orderStatus">
+                    <option value="">All Statuses</option>
+                    <option value="Pending" @(ViewBag.SelectedStatus == "Pending" ? "selected" : "")>Pending</option>
+                    <option value="Completed" @(ViewBag.SelectedStatus == "Completed" ? "selected" : "")>Completed</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+        </form>
+
+        <!-- Sales Report Section -->
+        <div class="report-section">
+            <h2>Sales Data</h2>
+            <div class="total-sales">
+                <strong>Total Sales:</strong> $@ViewBag.TotalSales
+            </div>
+
+            <!-- Sales Table -->
+            <table class="sales-table">
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Quantity Sold</th>
+                        <th>Price per Unit</th>
+                        <th>Total Amount</th>
+                        <th>Sale Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sale in Model)
+                    {
+                        <tr>
+                            <td>@sale.InventoryItem.Name</td>
+                            <td>@sale.Quantity</td>
+                            <td>$@sale.Price</td>
+                            <td>$@(sale.Price * sale.Quantity)</td>
+                            <td>@sale.SaleDate.ToShortDateString()</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="orders-section">
+            <h2>Orders</h2>
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Items</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in orders)
+                    {
+                        <tr>
+                            <td>#@order.Id</td>
+                            <td>@order.CustomerName</td>
+                            <td>@order.OrderDate.ToShortDateString()</td>
+                            <td>$@order.TotalAmount</td>
+                            <td>
+                                <span class="status-badge @(order.Status == "Completed" ? "status-completed" : "status-pending")">
+                                    @order.Status
+                                </span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn-details" onclick="toggleDetails('@order.Id')">
+                                    View Items
+                                </button>
+                                <div id="details-@order.Id" class="order-details" style="display: none;">
+                                    <table class="items-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th>Qty</th>
+                                                <th>Price</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in order.OrderItems)
+                                            {
+                                                <tr>
+                                                    <td>@(item.InventoryItem?.Name ?? $"Item #{item.InventoryItemId}")</td>
+                                                    <td>@item.Quantity</td>
+                                                    <td>$@item.Price</td>
+                                                    <td>$@(item.Price * item.Quantity)</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </td>
+                            <td>
+                                @if (order.Status == "Pending")
+                                {
+                                    <a href="@Url.Action("UpdateOrderStatus", "Sales", new { id = order.Id, newStatus = "Completed" })" class="btn-complete">Mark Complete</a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("UpdateOrderStatus", "Sales", new { id = order.Id, newStatus = "Pending" })" class="btn-pending">Mark Pending</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- JavaScript for Charts and Interactions -->
+    <script>
+        // Toggle order details visibility
+        function toggleDetails(orderId) {
+            const details = document.getElementById(`details-${orderId}`);
+            if (details.style.display === "none") {
+                details.style.display = "block";
+            } else {
+                details.style.display = "none";
+            }
+        }
+
+        // Initialize charts when the page is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Top selling items chart
+            const topSellingCtx = document.getElementById('topSellingChart').getContext('2d');
+            const topSellingChart = new Chart(topSellingCtx, {
+                type: 'bar',
+                data: {
+                    labels: [@Html.Raw(itemNames)],
+                    datasets: [{
+                        label: 'Top Selling Items (Quantity)',
+                        data: [@itemQuantities],
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Top Selling Items'
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Quantity Sold'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Order status chart
+            const orderStatusCtx = document.getElementById('orderStatusChart').getContext('2d');
+            const orderStatusChart = new Chart(orderStatusCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Pending', 'Completed'],
+                    datasets: [{
+                        label: 'Order Status',
+                        data: [@analytics.PendingOrdersCount, @analytics.CompletedOrdersCount],
+                        backgroundColor: [
+                            'rgba(255, 159, 64, 0.6)',
+                            'rgba(75, 192, 192, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 159, 64, 1)',
+                            'rgba(75, 192, 192, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Order Status Distribution'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>

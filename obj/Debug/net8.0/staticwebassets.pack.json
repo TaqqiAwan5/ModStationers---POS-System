@@ -1,0 +1,61 @@
+{
+  "Files": [
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\css\\dashboard.css",
+      "PackagePath": "staticwebassets\\css\\dashboard.css"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\css\\inventory.css",
+      "PackagePath": "staticwebassets\\css\\inventory.css"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\css\\login.css",
+      "PackagePath": "staticwebassets\\css\\login.css"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\css\\orders.css",
+      "PackagePath": "staticwebassets\\css\\orders.css"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\css\\profit.css",
+      "PackagePath": "staticwebassets\\css\\profit.css"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\css\\sales.css",
+      "PackagePath": "staticwebassets\\css\\sales.css"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\css\\signup.css",
+      "PackagePath": "staticwebassets\\css\\signup.css"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\images\\1.jpg",
+      "PackagePath": "staticwebassets\\images\\1.jpg"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\images\\2.jpg",
+      "PackagePath": "staticwebassets\\images\\2.jpg"
+    },
+    {
+      "Id": "E:\\ModStationers---Inventory-and-Order-Management-System-main\\ModStationers---Inventory-and-Order-Management-System-main\\wwwroot\\images\\green.jpg",
+      "PackagePath": "staticwebassets\\images\\green.jpg"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.ModStationers.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.ModStationers.props",
+      "PackagePath": "build\\ModStationers.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.ModStationers.props",
+      "PackagePath": "buildMultiTargeting\\ModStationers.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.ModStationers.props",
+      "PackagePath": "buildTransitive\\ModStationers.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

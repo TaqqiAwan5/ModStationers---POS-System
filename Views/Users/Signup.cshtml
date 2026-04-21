@@ -1,0 +1,93 @@
+﻿@model ModStationers.Models.User
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <link rel="stylesheet" href="~/css/signup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="signup-container">
+        <div class="signup-box">
+            <h2>Signup</h2>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="error-message">
+                    <p>Please fix the following errors:</p>
+                    <ul>
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <form asp-controller="Users" asp-action="Signup" method="post">
+                <div class="input-group">
+                    <input placeholder="First Name" asp-for="FirstName" name="FirstName" required type="text" />
+                    <span class="error" asp-validation-for="FirstName"></span>
+                </div>
+
+                <div class="input-group">
+                    <input placeholder="Last Name" asp-for="LastName" name="LastName" required type="text" />
+                    <span class="error" asp-validation-for="LastName"></span>
+                </div>
+
+                <div class="input-group">
+                    <input placeholder="Email" asp-for="Email" name="Email" type="email" required />
+                    <span class="error" asp-validation-for="Email"></span>
+                </div>
+
+                <div class="input-group">
+                    <input placeholder="Phone" asp-for="Phone" name="Phone" required type="tel" />
+                    <span class="error" asp-validation-for="Phone"></span>
+                </div>
+
+                <div class="input-group">
+                    <div id="password-div">
+                        <input placeholder="Password" name="Password" type="password" id="password" required />
+                        <i class="fa-solid fa-eye" id="togglePassword" style="cursor: pointer;"></i>
+                    </div>
+                    <span class="error" asp-validation-for="Password"></span>
+                </div>
+
+                <div class="input-group">
+                    <select asp-for="Role" name="Role" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="employee">Employee</option>
+                        <option value="manager">Manager</option>
+                    </select>
+                    <span class="error" asp-validation-for="Role"></span>
+                </div>
+
+                <button type="submit" class="signup-button">Sign Up</button>
+            </form>
+
+            <p>Already have an account? <a href="@Url.Action("Login", "Users")">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("togglePassword").addEventListener("click", function () {
+            var passwordInput = document.getElementById("password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                this.classList.remove("fa-eye");
+                this.classList.add("fa-eye-slash");
+            } else {
+                passwordInput.type = "password";
+                this.classList.remove("fa-eye-slash");
+                this.classList.add("fa-eye");
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    
+
+    <header class="navbar">
+        <div class="logo">ModStationers</div>
+        <nav>
+            <div class="nav-bar">
+                <ul>
+                    <li><a href="/DashBoard/Index">Home</a></li>
+                    <li><a href="/Inventory/Index">Inventory</a></li>
+                    <li><a href="/Orders/Create">Orders</a></li>
+                    <li><a href="/Sales/Index">Sales</a></li>
+                    <li><a href="/AI/Index">AI Insights</a></li>
+                    <li><a href="/users/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        
+        <div class="hero-content">
+            <h1>Welcome to Mod Stationers</h1>
+            <p>Putting your thoughts into display</p>
+            
+        </div>
+    </section>
+
+</body>
+</html>

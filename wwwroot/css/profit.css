@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Send+Flowers&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poiret+One&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: url('/images/green.jpg') no-repeat center center/cover;
+    min-height: 100vh;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    position:relative;
+    background-attachment:fixed;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:cover;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    /* background-color: rgba(255, 255, 255, 0.8); */
+    border-radius: 12px;
+    
+    
+    position: relative;
+    height:  100vh;
+}
+
+.profit-title {
+    font-family: "Poiret One", sans-serif;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: white;
+    text-align: center;
+}
+
+/* Navigation Bar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navigation Bar */
+.navbar {
+    position: absolute;
+    width: 100%;
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo {
+    font-family: "Poiret One", sans-serif; /* Matches sample image */
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+    .navbar ul li a {
+       
+
+        text-decoration: none;
+        color: black;
+        font-size: 18px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        transition: 0.3s;
+    }
+
+        .navbar ul li a:hover {
+            opacity: 0.7;
+            cursor: pointer;
+        }
+
+/* Hero Section */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url('/images/green.jpg') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+    .hero-content h1 {
+        font-family: "Poiret One", sans-serif;
+        font-size: 4rem; /* Bigger like the sample */
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .hero-content p {
+        font-family: "Poiret One", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 300;
+        margin-top: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    .hero-content button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 1.3rem;
+        font-weight: 600;
+        font-family: "Poiret One", sans-serif;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: black;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .hero-content button:hover {
+            background: lightgray;
+        }
+
+.nav-bar {
+    background: white;
+    border: 1px solid white;
+    border-radius: 40px 40px 40px 40px;
+    color: black;
+    padding: 15px;
+}
+
+/* Logout Button */
+.logout-btn {
+    color: #dc3545 !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    color: #bd2130 !important;
+}
+
+.logout-btn i {
+    margin-right: 5px;
+}
+
+/* Analysis Container */
+.analysis-container {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.analysis-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.analysis-header i {
+    font-size: 24px;
+    color: #252526;
+}
+
+.analysis-header h2 {
+    font-family: "Poiret One", sans-serif;
+    font-size: 1.8rem;
+    margin: 0;
+    color: #333;
+}
+
+.analysis-content {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.ai-analysis h3 {
+    color: #252526;
+    font-size: 1.2rem;
+    margin: 20px 0 10px 0;
+}
+
+.ai-analysis p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.no-data {
+    color: #666;
+    text-align: center;
+    font-style: italic;
+}
+
+/* Sales Data Table */
+.sales-data {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.sales-data h2 {
+    font-family: "Poiret One", sans-serif;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+thead th {
+    background-color: #252526;
+    color: white;
+    padding: 12px;
+    font-family: "Poiret One", sans-serif;
+    font-weight: 700;
+    text-align: left;
+}
+
+tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Alert Messages */
+.alert {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Generate Insights Button */
+.generate-insights {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.generate-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.generate-button:hover {
+    background-color: #45a049;
+}
+
+.generate-button i {
+    font-size: 18px;
+}
+
+/* Action Buttons */
+.action-buttons {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.generate-btn {
+    background-color: #252526;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.generate-btn:hover {
+    background-color: #4CAF50;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.generate-btn i {
+    font-size: 16px;
+}
+
+/* Logout Button */
+.logout-btn {
+    color: #dc3545 !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    color: #bd2130 !important;
+}
+
+.logout-btn i {
+    margin-right: 5px;
+}
+
+/* Loading Indicator */
+.loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-overlay.active {
+    display: flex;
+}
+
+.loading-spinner {
+    background: white;
+    padding: 20px 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.loading-spinner i {
+    font-size: 24px;
+    color: #252526;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin-top: 120px;
+        padding: 10px;
+    }
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+    }
+
+    .profit-title {
+        font-size: 1.5rem;
+    }
+
+    .analysis-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .table-container {
+        margin: 0 -10px;
+    }
+}
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+}

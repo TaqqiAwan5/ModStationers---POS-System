@@ -1,0 +1,54 @@
+﻿@model ModStationers.Models.User
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="~/css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Login</h2>
+            <form asp-controller="Users" asp-action="Login" method="post">
+                <input type="text" name="email" placeholder="Email" required />
+                <div class="input-group">
+                    <div id="password-div">
+                        <input placeholder="Password" name="Password" type="password" id="password" required />
+                        <i class="fa-solid fa-eye" id="togglePassword" style="cursor: pointer;"></i>
+                    </div>
+                    <span class="error" asp-validation-for="Password"></span>
+                </div>
+                <button type="submit">Login</button>
+            </form>
+            <p class="not-member">Not a Member? <a href="/users/signup">Signup</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("togglePassword").addEventListener("click", function () {
+            var passwordInput = document.getElementById("password");
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                this.classList.remove("fa-eye");
+                this.classList.add("fa-eye-slash");
+            } else {
+                passwordInput.type = "password";
+                this.classList.remove("fa-eye-slash");
+                this.classList.add("fa-eye");
+            }
+        });
+    </script>
+
+</body>
+</html>

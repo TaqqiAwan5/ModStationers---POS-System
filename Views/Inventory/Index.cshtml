@@ -1,0 +1,196 @@
+﻿@model IEnumerable<ModStationers.Models.InventoryItem>
+
+@{
+    ViewData["Title"] = "Inventory Management";
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/inventory.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+        
+    <header class="navbar">
+        <div class="logo">ModStationers</div>
+        <nav>
+            <div class="nav-bar">
+                <ul>
+                    <li><a href="/DashBoard/Index">Home</a></li>
+                    <li><a href="/Inventory/Index">Inventory</a></li>
+                    <li><a href="/Orders/Create">Orders</a></li>
+                    <li><a href="/Sales/Index">Sales</a></li>
+                    <li><a href="/AI/Index">AI Insights</a></li>
+                    <li><a href="/users/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+<div>
+<div class="container">
+    <!-- Side Panel -->
+    <aside class="side-panel">
+        <h3>Add New Item</h3>
+        <form id="addItemForm" asp-action="Index" method="post" class="add-item-form">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label for="Name">Name</label>
+                <input type="text" name="Name" id="Name" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label for="Quantity">Quantity</label>
+                <input type="number" name="Quantity" id="Quantity" class="form-control" min="1" required />
+            </div>
+            <div class="form-group">
+                <label for="Price">Price</label>
+                <input type="number" name="Price" id="Price" class="form-control" step="0.01" min="0.01" required />
+            </div>
+            <button type="submit" class="btn btn-dark">Add Item</button>
+        </form>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+                <h1 style="font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+    font-family: 'Poiret One', sans-serif;
+    color: white;
+    font-size: 28px;">
+                    Inventory Items
+                </h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning btn-edit" data-id="@item.Id">Edit</button>
+                            <button class="btn btn-sm btn-danger btn-delete" data-id="@item.Id">Delete</button>
+                        </td>
+                    </tr>
+                    <tr id="editForm@(item.Id)" style="display:none;">
+                        <td colspan="4">
+                            <form class="edit-item-form" data-id="@item.Id">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="Id" value="@item.Id" />
+                                <div class="form-group">
+                                    <label for="EditName@(item.Id)">Name</label>
+                                    <input type="text" name="Name" id="EditName@(item.Id)" class="form-control" value="@item.Name" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="EditQuantity@(item.Id)">Quantity</label>
+                                    <input type="number" name="Quantity" id="EditQuantity@(item.Id)" class="form-control" value="@item.Quantity" min="1" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="EditPrice@(item.Id)">Price</label>
+                                    <input type="number" name="Price" id="EditPrice@(item.Id)" class="form-control" value="@item.Price" step="0.01" min="0.01" required />
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr id="deleteForm@(item.Id)" style="display:none;">
+                        <td colspan="4">
+                            <form class="delete-item-form" data-id="@item.Id">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="Id" value="@item.Id" />
+                                <p>Are you sure you want to delete this item?</p>
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </main>
+</div>
+    </div>
+<script>
+    $(document).ready(function () {
+        // Handle Add Item Form Submission
+        $('#addItemForm').submit(function (e) {
+            e.preventDefault();
+            $.ajax({
+                type: 'POST',
+                url: $(this).attr('action'),
+                data: $(this).serialize(),
+                success: function (response) {
+                    location.reload();
+                },
+                error: function (error) {
+                    console.error(error);
+                }
+            });
+        });
+
+        // Handle Edit Button Click
+        $('.btn-edit').click(function () {
+            var id = $(this).data('id');
+            $('#editForm' + id).toggle();
+            $('#deleteForm' + id).hide();
+        });
+
+        // Handle Delete Button Click
+        $(document).on('click', '.btn-delete', function () {
+            console.log("Delete button clicked for item ID: " + $(this).data('id')); // Debugging log
+            var id = $(this).data('id');
+            $('#deleteForm' + id).toggle();
+            $('#editForm' + id).hide();
+        });
+
+        // Handle Edit Form Submission
+        $('.edit-item-form').submit(function (e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("Edit", "Inventory")',
+                data: $(this).serialize(),
+                success: function (response) {
+                    location.reload();
+                },
+                error: function (error) {
+                    console.error(error);
+                }
+            });
+        });
+
+        // Handle Delete Form Submission
+        $('.delete-item-form').submit(function (e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("DeleteConfirmed", "Inventory")', // Corrected action name
+                headers: {
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() // Include anti-forgery token
+                },
+                data: $(this).serialize(),
+                success: function (response) {
+                    console.log("Delete successful for item ID: " + id); // Debugging log
+                    location.reload();
+                },
+                error: function (error) {
+                    console.error("Error deleting item ID: " + id, error); // Debugging log
+                }
+            });
+        });
+    });
+</script>
+</body>

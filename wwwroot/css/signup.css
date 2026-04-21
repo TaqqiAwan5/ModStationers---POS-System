@@ -1,0 +1,136 @@
+﻿/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    background: url('/images/1.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding-right: 10%;
+}
+
+/* Signup Container */
+.signup-container {
+    margin-right:3%;
+    margin-top:68px;
+    width: 350px;
+    padding: 20px;
+    background: transparent;
+    border-radius: 8px;
+    
+    text-align: center;
+}
+#password-div {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    width: 97%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 0;
+    height: 40px;
+}
+
+    #password-div input {
+        flex-grow: 1;
+        border: none;
+        background: transparent;
+        padding: 10px;
+        font-size: 13px;
+        outline: none;
+    }
+
+#togglePassword {
+    margin-right: 10px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Signup Box */
+.signup-box h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+/* Input Group */
+.input-group {
+    margin: 8px;
+    text-align: left;
+}
+
+    .input-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .input-group input,
+    .input-group select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="select"] {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.8);
+    color: black;
+    text-align: center;
+}
+
+input[type="password"] {
+    border: none;
+    text-align: center;
+}
+
+select {
+    width: 85%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.8);
+    color: black;
+    text-align: center;
+}
+
+
+/* Signup Button */
+.signup-button {
+    width: 40%;
+    padding: 10px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+    .signup-button:hover {
+        background-color: #444;
+    }
+
+/* Link Styling */
+p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+    p a {
+        color: blue;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        p a:hover {
+            text-decoration: underline;
+        }
